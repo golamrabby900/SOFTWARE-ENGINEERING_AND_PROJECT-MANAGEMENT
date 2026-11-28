@@ -2,9 +2,7 @@
 
 **Total Marks:** 40\
 **Section A:** 10 × 1 = 10 marks\
-**Section B:** 6 × 5 = 30 marks\
-**Source:** Course slide deck `4-SoftEng-Design.ppt`
-
+**Section B:** 6 × 5 = 30 marks
 ------------------------------------------------------------------------
 
 # Section A --- Short Questions (10 Marks)
@@ -373,64 +371,3 @@ inheritance depth, and NOC measures the number of immediate subclasses.
 Together, they help assess class complexity and potential reuse.
 
 ------------------------------------------------------------------------
-
-# Quick Revision Sheet
-
-  Metric / Term   Full Form                         What It Measures
-  --------------- --------------------------------- ---------------------------------
-  CBO             Coupling Between Object Classes   Coupling between classes
-  LCOM            Lack of Cohesion of Methods       Lack of cohesion within a class
-  WMC             Weighted Methods per Class        Total method complexity
-  RFC             Response For a Class              Potential method response set
-  DIT             Depth of Inheritance Tree         Depth of a class in inheritance
-  NOC             Number of Children                Number of immediate subclasses
-
-## Important Formulas
-
-**CBO**
-
-\[ CBO(A)=`\text{Number of classes used by A}`{=tex} \]
-
-**LCOM (original CK metric)**
-
-\[ LCOM=`\max`{=tex}(\|P\|-\|Q\|,0) \]
-
-**WMC**
-
-\[ WMC(A)=`\sum `{=tex}C_i \]
-
-**McCabe complexity**
-
-\[ C_i=`\text{Decision conditions}`{=tex}+1 \]
-
-**RFC**
-
-\[ RFC(A)=M+R \]
-
-**DIT**
-
-\[ DIT(A)=`\text{Depth of A in the inheritance tree}`{=tex} \]
-
-**NOC**
-
-\[ NOC(A)=`\text{Number of immediate subclasses of A}`{=tex} \]
-
-## Last-Minute Exam Tips
-
-1.  Section A contains 10 one-mark questions. Memorize the full forms
-    and definitions.
-2.  For Q11, remember: Architectural Design = overall structure;
-    Detailed Design = internal behavior and details.
-3.  For Q12, remember: Low Coupling + High Cohesion.
-4.  For Q13, remember the central idea of each architecture:
-    -   Layered = Layers.
-    -   Event-Based = Producers and Consumers.
-    -   Blackboard/Repository = Shared central data store.
-5.  For Q14, remember:
-    -   Creational = Object creation.
-    -   Structural = Object composition.
-    -   Behavioral = Object interaction.
-6.  For Q15 and Q16, memorize the full forms, formulas and what each
-    metric measures.
-
-**Prepared from the course slide deck:** `4-SoftEng-Design.ppt`.
