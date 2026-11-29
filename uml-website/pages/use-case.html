@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Use Case Diagrams – UML Guide</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="#1877F2"/>
+          <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+        </svg>
+        <a href="../index.html" class="logo-text">UML<span class="logo-accent">Guide</span></a>
+      </div>
+      <nav class="topnav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="use-case.html" class="nav-link active">Use Case</a>
+        <a href="class-diagram.html" class="nav-link">Class Diagrams</a>
+        <a href="sequence.html" class="nav-link">Sequence</a>
+        <a href="state.html" class="nav-link">State Diagrams</a>
+        <a href="activity.html" class="nav-link">Activity</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span class="course-badge">Software Engineering</span>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-breadcrumb"><a href="../index.html">Home</a> › Use Case Diagrams</p>
+      <h1 class="page-hero-title">Use Case Diagrams</h1>
+      <p class="page-hero-desc">Model the functional requirements of a system from the perspective of its users and external actors.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4>On This Page</h4>
+      <nav class="sidebar-nav">
+        <a href="#intro">Introduction</a>
+        <a href="#notation">Basic Notation</a>
+        <a href="#relationships">Relationships</a>
+        <a href="#branching">Branching & Loops</a>
+        <a href="#advanced">Advanced Features</a>
+        <a href="#use-case-spec">Use Case Specs</a>
+        <a href="#package">Package Diagrams</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <div class="content-section" id="intro">
+        <h2>Introduction to Use Case Diagrams</h2>
+        <p>A <strong>use case diagram</strong> is a behavioral UML diagram that captures the functional requirements of a system by showing how different users (actors) interact with the system to achieve goals (use cases).</p>
+        <p>Use case diagrams answer: <em>"What does the system do from the user's perspective?"</em></p>
+        <div class="info-box">
+          <p>💡 <strong>Key idea:</strong> A use case represents a sequence of actions a system performs that yields an observable result of value to an actor.</p>
+        </div>
+        <h3>When to Use</h3>
+        <ul>
+          <li>Capturing functional requirements early in the project</li>
+          <li>Communicating with non-technical stakeholders</li>
+          <li>Planning acceptance tests and validating behavior</li>
+          <li>Defining system boundaries</li>
+        </ul>
+      </div>
+
+      <div class="content-section" id="notation">
+        <h2>Basic Notation</h2>
+        <div class="diagram-container uc-diagram">
+          <svg width="520" height="260" viewBox="0 0 520 260" font-family="Inter, Arial, sans-serif">
+            <!-- System boundary -->
+            <rect x="130" y="20" width="260" height="220" rx="8" fill="none" stroke="#1877F2" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="260" y="14" text-anchor="middle" font-size="13" font-weight="600" fill="#1877F2">System Boundary</text>
+
+            <!-- Use Cases -->
+            <ellipse cx="260" cy="80" rx="70" ry="28" fill="#E7F3FF" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="260" y="85" text-anchor="middle" font-size="12" font-weight="500" fill="#1877F2">Login</text>
+
+            <ellipse cx="200" cy="160" rx="65" ry="26" fill="#E7F3FF" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="200" y="165" text-anchor="middle" font-size="12" font-weight="500" fill="#1877F2">View Profile</text>
+
+            <ellipse cx="320" cy="160" rx="65" ry="26" fill="#E7F3FF" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="320" y="165" text-anchor="middle" font-size="12" font-weight="500" fill="#1877F2">Edit Settings</text>
+
+            <!-- Left Actor: User -->
+            <circle cx="60" cy="80" r="14" fill="none" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="60" y1="94" x2="60" y2="130" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="35" y1="110" x2="85" y2="110" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="60" y1="130" x2="40" y2="155" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="60" y1="130" x2="80" y2="155" stroke="#1C1E21" stroke-width="2"/>
+            <text x="60" y="168" text-anchor="middle" font-size="12" fill="#333">User</text>
+            <!-- Association lines -->
+            <line x1="74" y1="82" x2="190" y2="80" stroke="#555" stroke-width="1.5"/>
+            <line x1="74" y1="100" x2="140" y2="150" stroke="#555" stroke-width="1.5"/>
+
+            <!-- Right Actor: Admin -->
+            <circle cx="460" cy="80" r="14" fill="none" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="460" y1="94" x2="460" y2="130" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="435" y1="110" x2="485" y2="110" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="460" y1="130" x2="440" y2="155" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="460" y1="130" x2="480" y2="155" stroke="#1C1E21" stroke-width="2"/>
+            <text x="460" y="168" text-anchor="middle" font-size="12" fill="#333">Admin</text>
+            <line x1="446" y1="82" x2="330" y2="80" stroke="#555" stroke-width="1.5"/>
+            <line x1="446" y1="100" x2="380" y2="150" stroke="#555" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <table class="uml-table">
+          <thead>
+            <tr><th>Element</th><th>Symbol</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Actor</strong></td>
+              <td>Stick figure</td>
+              <td>An entity (person, system, device) that interacts with the system from outside its boundary.</td>
+            </tr>
+            <tr>
+              <td><strong>Use Case</strong></td>
+              <td>Oval / Ellipse</td>
+              <td>A sequence of actions that provides observable value to an actor.</td>
+            </tr>
+            <tr>
+              <td><strong>System Boundary</strong></td>
+              <td>Rectangle</td>
+              <td>Defines the scope of the system being modeled.</td>
+            </tr>
+            <tr>
+              <td><strong>Association</strong></td>
+              <td>Solid line</td>
+              <td>Connects an actor to a use case — represents participation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-section" id="relationships">
+        <h2>Relationships Between Use Cases</h2>
+
+        <h3>«include» Relationship</h3>
+        <p>The <code>«include»</code> relationship indicates that a base use case <strong>always</strong> incorporates the behavior of an included use case. It's used to factor out common behavior shared by multiple use cases.</p>
+        <div class="diagram-container">
+          <svg width="420" height="120" viewBox="0 0 420 120" font-family="Inter, Arial, sans-serif">
+            <ellipse cx="90" cy="60" rx="80" ry="28" fill="#E7F3FF" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="90" y="65" text-anchor="middle" font-size="12" fill="#1877F2">Open File by Browsing</text>
+            <line x1="170" y1="60" x2="240" y2="60" stroke="#555" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <polygon points="240,54 254,60 240,66" fill="none" stroke="#555" stroke-width="1.5"/>
+            <text x="207" y="52" text-anchor="middle" font-size="11" fill="#E67E22">«include»</text>
+            <ellipse cx="330" cy="60" rx="80" ry="28" fill="#FFF4E5" stroke="#E67E22" stroke-width="1.5"/>
+            <text x="330" y="65" text-anchor="middle" font-size="12" fill="#E67E22">Browse for File</text>
+          </svg>
+        </div>
+        <div class="info-box">
+          <p>💡 <strong>Included use case</strong> describes a part of the normal flow that is complex OR used in more than one use case — and can stand as a separate use case.</p>
+        </div>
+
+        <h3>«extend» Relationship</h3>
+        <p>The <code>«extend»</code> relationship indicates optional or conditional behavior. The extending use case adds behavior to the base at an <em>extension point</em> — it only fires under certain conditions.</p>
+        <div class="diagram-container">
+          <svg width="420" height="120" viewBox="0 0 420 120" font-family="Inter, Arial, sans-serif">
+            <ellipse cx="90" cy="60" rx="80" ry="28" fill="#E7F3FF" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="90" y="65" text-anchor="middle" font-size="12" fill="#1877F2">Open File by Typing</text>
+            <line x1="240" y1="60" x2="175" y2="60" stroke="#555" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <polygon points="175,54 161,60 175,66" fill="none" stroke="#555" stroke-width="1.5"/>
+            <text x="207" y="52" text-anchor="middle" font-size="11" fill="#31A73B">«extend»</text>
+            <ellipse cx="330" cy="60" rx="85" ry="28" fill="#E8F8E8" stroke="#31A73B" stroke-width="1.5"/>
+            <text x="330" y="58" text-anchor="middle" font-size="11" fill="#31A73B">Attempt to Open</text>
+            <text x="330" y="72" text-anchor="middle" font-size="11" fill="#31A73B">File Not Found</text>
+          </svg>
+        </div>
+        <div class="info-box">
+          <p>💡 <strong>Extending use case</strong> describes a branching flow that is complex OR used in more than one use case — and can stand as a separate use case.</p>
+        </div>
+
+        <h3>Generalization</h3>
+        <p>A use case or actor can specialize a more general one. The specialized version inherits all behavior from the parent and can add or override steps.</p>
+        <div class="diagram-container">
+          <svg width="420" height="150" viewBox="0 0 420 150" font-family="Inter, Arial, sans-serif">
+            <ellipse cx="210" cy="35" rx="80" ry="26" fill="#F3EFFF" stroke="#7D74FF" stroke-width="1.5"/>
+            <text x="210" y="40" text-anchor="middle" font-size="12" fill="#7D74FF">Open File</text>
+            <line x1="130" y1="115" x2="168" y2="61" stroke="#555" stroke-width="1.5"/>
+            <polygon points="168,61 175,47 182,63" fill="none" stroke="#555" stroke-width="1.5"/>
+            <line x1="290" y1="115" x2="252" y2="61" stroke="#555" stroke-width="1.5"/>
+            <polygon points="238,63 245,47 252,61" fill="none" stroke="#555" stroke-width="1.5"/>
+            <ellipse cx="130" cy="128" rx="80" ry="26" fill="#F3EFFF" stroke="#7D74FF" stroke-width="1.5"/>
+            <text x="130" y="133" text-anchor="middle" font-size="11" fill="#7D74FF">Open by Typing Name</text>
+            <ellipse cx="290" cy="128" rx="80" ry="26" fill="#F3EFFF" stroke="#7D74FF" stroke-width="1.5"/>
+            <text x="290" y="133" text-anchor="middle" font-size="11" fill="#7D74FF">Open by Browsing</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section" id="branching">
+        <h2>Branching and Loops in Use Case Flows</h2>
+        <p>Use case descriptions can include conditional and iterative flows to handle complex scenarios:</p>
+        <ul>
+          <li><strong>Branch (alternative flow):</strong> Represents a step that can happen during the normal process — could be an exceptional case or a variation.</li>
+          <li><strong>No change to internal state:</strong> Some branches cause no change to the system's internal state (shown by ellipsis notation <code>…</code>).</li>
+          <li><strong>For/While loops:</strong> Rarely used directly in use case diagrams, but can appear in textual use case specifications.</li>
+        </ul>
+        <div class="info-box">
+          <p>💡 Branching is modeled in textual use case specifications using <strong>Alternative Flows</strong>, and optionally shown as relationships in diagrams.</p>
+        </div>
+      </div>
+
+      <div class="content-section" id="advanced">
+        <h2>Advanced Features</h2>
+        <h3>Actor Generalizations</h3>
+        <p>Just like use cases, actors can also have generalization relationships. A specialized actor inherits all associations of the general actor.</p>
+        <ul>
+          <li><strong>General actor:</strong> Defines common behavior or access</li>
+          <li><strong>Specialized actor:</strong> Extends general actor with additional capabilities</li>
+        </ul>
+        <div class="diagram-container">
+          <svg width="300" height="140" viewBox="0 0 300 140" font-family="Inter, Arial, sans-serif">
+            <!-- General Actor: User -->
+            <circle cx="150" cy="20" r="12" fill="none" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="150" y1="32" x2="150" y2="60" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="130" y1="46" x2="170" y2="46" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="150" y1="60" x2="130" y2="80" stroke="#1C1E21" stroke-width="2"/>
+            <line x1="150" y1="60" x2="170" y2="80" stroke="#1C1E21" stroke-width="2"/>
+            <text x="150" y="96" text-anchor="middle" font-size="12" fill="#333">User</text>
+            <!-- Specialized actors -->
+            <circle cx="60" cy="110" r="12" fill="none" stroke="#1877F2" stroke-width="2"/>
+            <line x1="60" y1="122" x2="60" y2="135" stroke="#1877F2" stroke-width="2"/>
+            <line x1="130" y1="104" x2="72" y2="118" stroke="#555" stroke-width="1.5"/>
+            <text x="60" y="140" text-anchor="middle" font-size="11" fill="#1877F2">Student</text>
+            <circle cx="240" cy="110" r="12" fill="none" stroke="#31A73B" stroke-width="2"/>
+            <line x1="240" y1="122" x2="240" y2="135" stroke="#31A73B" stroke-width="2"/>
+            <line x1="170" y1="104" x2="228" y2="118" stroke="#555" stroke-width="1.5"/>
+            <text x="240" y="140" text-anchor="middle" font-size="11" fill="#31A73B">Admin</text>
+            <!-- Generalization arrows -->
+            <polygon points="130,104 143,96 136,110" fill="none" stroke="#555" stroke-width="1.5"/>
+            <polygon points="170,104 157,96 164,110" fill="none" stroke="#555" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section" id="use-case-spec">
+        <h2>Use Case Specification Templates</h2>
+        <p>Each use case should be documented with a structured specification. Here is the standard template:</p>
+
+        <div class="code-block">
+<span class="code-cm">Use case:</span> Open File by Typing Name
+
+<span class="code-cm">ID:</span> UC2
+<span class="code-cm">Actors:</span> Ordinary User
+
+<span class="code-cm">Related use cases:</span>
+  Specialization of: Open File
+  Extended by: Attempt to open file that does not exist
+
+<span class="code-cm">Pre conditions:</span> The application is up and running
+
+<span class="code-cm">Basic Flow:</span>
+  1. The use case starts when user chooses the "Open" command
+  2. The file open dialog appears
+  3. The user specifies a file name
+     3.1 The user selects the text field
+     3.2 The user types the file name
+  4. The user confirms the selection
+  5. The file open dialog disappears
+
+<span class="code-cm">Post conditions:</span> The contents of the file are available to the user
+
+<span class="code-cm">Alternative flow:</span>
+  Attempt to open file that does not exist
+        </div>
+
+        <table class="uml-table">
+          <thead>
+            <tr><th>Field</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ID</strong></td><td>Unique identifier for the use case</td></tr>
+            <tr><td><strong>Actors</strong></td><td>Actors who participate in this use case</td></tr>
+            <tr><td><strong>Pre conditions</strong></td><td>State the system must be in before the use case begins</td></tr>
+            <tr><td><strong>Basic Flow</strong></td><td>The normal, successful sequence of steps</td></tr>
+            <tr><td><strong>Post conditions</strong></td><td>State the system is in after the use case completes</td></tr>
+            <tr><td><strong>Alternative Flow</strong></td><td>Exceptional or error scenarios</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-section" id="package">
+        <h2>Package Diagrams</h2>
+        <p><strong>Package diagrams</strong> logically group other elements (packages, classes, use cases, etc.) into named namespaces. They are used to organize large models.</p>
+        <ul>
+          <li>A <strong>dependency</strong> from Package A to Package B means A is based on functionality provided by B.</li>
+          <li>It also means <em>changing B may affect A</em>.</li>
+        </ul>
+        <div class="diagram-container">
+          <svg width="380" height="140" viewBox="0 0 380 140" font-family="Inter, Arial, sans-serif">
+            <!-- Package A -->
+            <rect x="20" y="30" width="140" height="90" rx="4" fill="#E7F3FF" stroke="#1877F2" stroke-width="2"/>
+            <rect x="20" y="18" width="60" height="18" rx="3 3 0 0" fill="#1877F2"/>
+            <text x="50" y="31" text-anchor="middle" font-size="11" fill="white" font-weight="600">Package A</text>
+            <text x="90" y="80" text-anchor="middle" font-size="12" fill="#1877F2">UI Layer</text>
+            <!-- Package B -->
+            <rect x="220" y="30" width="140" height="90" rx="4" fill="#E8F8E8" stroke="#31A73B" stroke-width="2"/>
+            <rect x="220" y="18" width="60" height="18" rx="3 3 0 0" fill="#31A73B"/>
+            <text x="250" y="31" text-anchor="middle" font-size="11" fill="white" font-weight="600">Package B</text>
+            <text x="290" y="80" text-anchor="middle" font-size="12" fill="#31A73B">Data Layer</text>
+            <!-- Dependency arrow -->
+            <line x1="160" y1="75" x2="218" y2="75" stroke="#555" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <polygon points="218,69 230,75 218,81" fill="none" stroke="#555" stroke-width="1.5"/>
+            <text x="189" y="66" text-anchor="middle" font-size="10" fill="#888">«uses»</text>
+          </svg>
+        </div>
+        <div class="warning-box">
+          <p>⚠️ <strong>Be careful with dependencies:</strong> A circular dependency (A depends on B, B depends on A) is a design smell. Packages should form a Directed Acyclic Graph (DAG).</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#1877F2"/>
+            <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+          </svg>
+          <span class="logo-text">UML<span class="logo-accent">Guide</span></span>
+        </div>
+        <p>A student resource for Software Engineering &amp; UML modeling.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Topics</h4>
+        <a href="use-case.html">Use Case Diagrams</a>
+        <a href="class-diagram.html">Class Diagrams</a>
+        <a href="sequence.html">Sequence Diagrams</a>
+        <a href="state.html">State Diagrams</a>
+        <a href="activity.html">Activity Diagrams</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 UMLGuide · Based on Lethbridge &amp; Laganière, 2005 · For Educational Use</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

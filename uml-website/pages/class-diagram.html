@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class Diagrams – UML Guide</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="#1877F2"/>
+          <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+        </svg>
+        <a href="../index.html" class="logo-text">UML<span class="logo-accent">Guide</span></a>
+      </div>
+      <nav class="topnav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="use-case.html" class="nav-link">Use Case</a>
+        <a href="class-diagram.html" class="nav-link active">Class Diagrams</a>
+        <a href="sequence.html" class="nav-link">Sequence</a>
+        <a href="state.html" class="nav-link">State Diagrams</a>
+        <a href="activity.html" class="nav-link">Activity</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span class="course-badge">Software Engineering</span>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-breadcrumb"><a href="../index.html">Home</a> › Class Diagrams</p>
+      <h1 class="page-hero-title">Class Diagrams</h1>
+      <p class="page-hero-desc">Model the static structure of a system — the classes, their attributes, methods, and the relationships between them.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <aside class="sidebar">
+      <h4>On This Page</h4>
+      <nav class="sidebar-nav">
+        <a href="#intro">Introduction</a>
+        <a href="#classes">Classes & Members</a>
+        <a href="#associations">Associations</a>
+        <a href="#aggregation">Aggregation</a>
+        <a href="#composition">Composition</a>
+        <a href="#generalization">Generalization</a>
+        <a href="#interfaces">Interfaces</a>
+        <a href="#code">Code Mapping</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="content-section" id="intro">
+        <h2>Introduction to Class Diagrams</h2>
+        <p>A <strong>class diagram</strong> is the most widely used UML diagram. It shows the <em>static structure</em> of a system: its classes, attributes, methods, and the relationships among objects of these classes.</p>
+        <p>Class diagrams answer: <em>"What are the building blocks of the system and how are they connected?"</em></p>
+        <div class="info-box">
+          <p>💡 A class diagram does <strong>not</strong> tell us how objects collaborate at runtime — that's the job of sequence diagrams.</p>
+        </div>
+      </div>
+
+      <div class="content-section" id="classes">
+        <h2>Classes and Their Members</h2>
+        <p>A class is represented as a rectangle divided into three compartments:</p>
+        <div class="diagram-container">
+          <svg width="260" height="160" viewBox="0 0 260 160" font-family="'Courier New', monospace, sans-serif">
+            <rect x="40" y="10" width="180" height="140" fill="white" stroke="#1877F2" stroke-width="2" rx="2"/>
+            <!-- Name compartment -->
+            <rect x="40" y="10" width="180" height="36" fill="#2d4a7a" rx="2"/>
+            <rect x="40" y="30" width="180" height="16" fill="#2d4a7a"/>
+            <text x="130" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="white" font-family="Inter, Arial">ClassName</text>
+            <!-- Attributes -->
+            <line x1="40" y1="46" x2="220" y2="46" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="52" y="66" font-size="11" fill="#444">– attribute1: Type</text>
+            <text x="52" y="82" font-size="11" fill="#444">– attribute2: int</text>
+            <!-- Methods -->
+            <line x1="40" y1="94" x2="220" y2="94" stroke="#1877F2" stroke-width="1.5"/>
+            <text x="52" y="114" font-size="11" fill="#444">+ method(): void</text>
+            <text x="52" y="132" font-size="11" fill="#444">+ getName(): String</text>
+          </svg>
+        </div>
+
+        <table class="uml-table">
+          <thead>
+            <tr><th>Visibility</th><th>Symbol</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Public</td><td><code>+</code></td><td>Accessible from anywhere</td></tr>
+            <tr><td>Private</td><td><code>–</code></td><td>Accessible only within the class</td></tr>
+            <tr><td>Protected</td><td><code>#</code></td><td>Accessible within class and subclasses</td></tr>
+            <tr><td>Package</td><td><code>~</code></td><td>Accessible within the same package</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Method Signature Format</h3>
+        <div class="code-block">
+<span class="code-cm">operationName(paramName: paramType, …): returnType</span>
+
+<span class="code-cm">Examples:</span>
++ calculateTotal(items: List): double
++ setName(name: String): void
+– validate(input: String): boolean
+        </div>
+      </div>
+
+      <div class="content-section" id="associations">
+        <h2>Associations &amp; Multiplicity</h2>
+        <p>An <strong>association</strong> shows how instances of two classes are related or collaborate with each other. Multiplicity symbols indicate how many objects participate in the relationship.</p>
+
+        <div class="diagram-container">
+          <svg width="440" height="100" viewBox="0 0 440 100" font-family="Inter, Arial, sans-serif">
+            <!-- Class A -->
+            <rect x="20" y="30" width="120" height="40" fill="white" stroke="#1877F2" stroke-width="1.5"/>
+            <rect x="20" y="30" width="120" height="16" fill="#2d4a7a"/>
+            <text x="80" y="43" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Student</text>
+            <text x="80" y="62" text-anchor="middle" font-size="11" fill="#555">– name: String</text>
+            <!-- Class B -->
+            <rect x="300" y="30" width="120" height="40" fill="white" stroke="#31A73B" stroke-width="1.5"/>
+            <rect x="300" y="30" width="120" height="16" fill="#228B2A"/>
+            <text x="360" y="43" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Course</text>
+            <text x="360" y="62" text-anchor="middle" font-size="11" fill="#555">– title: String</text>
+            <!-- Association -->
+            <line x1="140" y1="50" x2="300" y2="50" stroke="#555" stroke-width="1.5"/>
+            <!-- Multiplicity -->
+            <text x="150" y="44" font-size="12" font-weight="600" fill="#1877F2">0..*</text>
+            <text x="258" y="44" font-size="12" font-weight="600" fill="#31A73B">1..*</text>
+            <!-- Label -->
+            <text x="220" y="44" text-anchor="middle" font-size="11" fill="#888">enrolls</text>
+            <polygon points="295,44 304,50 295,56" fill="#555"/>
+          </svg>
+        </div>
+
+        <table class="uml-table">
+          <thead>
+            <tr><th>Multiplicity</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>Exactly one</td></tr>
+            <tr><td><code>0..1</code></td><td>Zero or one (optional)</td></tr>
+            <tr><td><code>*</code> or <code>0..*</code></td><td>Zero or more</td></tr>
+            <tr><td><code>1..*</code></td><td>One or more (at least one)</td></tr>
+            <tr><td><code>m..n</code></td><td>Between m and n (inclusive)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Directionality</h3>
+        <p>Associations are <strong>bi-directional</strong> by default. Add an arrowhead to restrict navigation to one direction only:</p>
+        <div class="info-box">
+          <p>💡 A directed association means only one class "knows about" the other. <code>Day → Note</code> means Day objects refer to Note objects, but not vice versa.</p>
+        </div>
+
+        <h3>Reflexive Associations</h3>
+        <p>A class can have an association with itself — called a <strong>reflexive association</strong>. Example: an Employee may manage other Employees.</p>
+      </div>
+
+      <div class="content-section" id="aggregation">
+        <h2>Aggregation</h2>
+        <p>An <strong>aggregation</strong> is a special association representing a "part-whole" relationship. The <em>parts</em> can exist independently and can be shared among different wholes.</p>
+        <div class="diagram-container">
+          <svg width="380" height="90" viewBox="0 0 380 90" font-family="Inter, Arial, sans-serif">
+            <rect x="200" y="25" width="130" height="40" fill="white" stroke="#E67E22" stroke-width="1.5"/>
+            <rect x="200" y="25" width="130" height="16" fill="#C0640C"/>
+            <text x="265" y="38" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Address</text>
+            <text x="265" y="58" text-anchor="middle" font-size="11" fill="#555">– street: String</text>
+
+            <rect x="20" y="25" width="100" height="40" fill="white" stroke="#1877F2" stroke-width="1.5"/>
+            <rect x="20" y="25" width="100" height="16" fill="#2d4a7a"/>
+            <text x="70" y="38" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Order</text>
+
+            <!-- Aggregation diamond (open) -->
+            <line x1="120" y1="45" x2="186" y2="45" stroke="#555" stroke-width="1.5"/>
+            <polygon points="186,39 198,45 186,51 174,45" fill="white" stroke="#555" stroke-width="1.5"/>
+            <text x="122" y="40" font-size="11" fill="#888">*</text>
+            <text x="174" y="40" font-size="11" fill="#888">1</text>
+          </svg>
+        </div>
+        <div class="code-block">
+<span class="code-cm">// In implementation: "parts" are typically class attributes</span>
+<span class="code-kw">class</span> <span class="code-cls">Order</span> {
+    <span class="code-kw">private</span> Address addr;  <span class="code-cm">// aggregation</span>
+
+    <span class="code-kw">public</span> Order(Address a) {
+        addr = a;  <span class="code-cm">// address passed in (shared)</span>
+    }
+}
+
+<span class="code-cm">// Two orders can share the same address object</span>
+Address a = <span class="code-kw">new</span> <span class="code-cls">Address</span>();
+Order o1 = <span class="code-kw">new</span> <span class="code-cls">Order</span>(a);
+Order o2 = <span class="code-kw">new</span> <span class="code-cls">Order</span>(a);  <span class="code-cm">// shared!</span>
+        </div>
+      </div>
+
+      <div class="content-section" id="composition">
+        <h2>Composition</h2>
+        <p>A <strong>composition</strong> is a <em>stronger</em> kind of aggregation. The parts <strong>cannot</strong> be shared — they belong exclusively to their whole and are created and destroyed with it.</p>
+        <div class="diagram-container">
+          <svg width="380" height="90" viewBox="0 0 380 90" font-family="Inter, Arial, sans-serif">
+            <rect x="200" y="25" width="120" height="40" fill="white" stroke="#7D74FF" stroke-width="1.5"/>
+            <rect x="200" y="25" width="120" height="16" fill="#5B52D6"/>
+            <text x="260" y="38" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Room</text>
+            <text x="260" y="58" text-anchor="middle" font-size="11" fill="#555">– size: float</text>
+
+            <rect x="20" y="25" width="120" height="40" fill="white" stroke="#1877F2" stroke-width="1.5"/>
+            <rect x="20" y="25" width="120" height="16" fill="#2d4a7a"/>
+            <text x="80" y="38" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Building</text>
+
+            <!-- Composition diamond (filled) -->
+            <line x1="140" y1="45" x2="186" y2="45" stroke="#555" stroke-width="1.5"/>
+            <polygon points="186,39 198,45 186,51 174,45" fill="#555" stroke="#555" stroke-width="1.5"/>
+            <text x="142" y="40" font-size="11" fill="#888">1..*</text>
+            <text x="166" y="40" font-size="11" fill="#888">1</text>
+          </svg>
+        </div>
+        <div class="code-block">
+<span class="code-kw">class</span> <span class="code-cls">Building</span> {
+    <span class="code-kw">private</span> Room livingRoom;  <span class="code-cm">// composition</span>
+
+    <span class="code-kw">public</span> Building() {
+        livingRoom = <span class="code-kw">new</span> <span class="code-cls">Room</span>(); <span class="code-cm">// Building creates its own Room</span>
+    }
+    <span class="code-cm">// No getter provided — rooms cannot be shared</span>
+}
+
+<span class="code-cm">// Buildings cannot share rooms — each creates its own</span>
+Building b1 = <span class="code-kw">new</span> <span class="code-cls">Building</span>();
+Building b2 = <span class="code-kw">new</span> <span class="code-cls">Building</span>();
+        </div>
+        <div class="warning-box">
+          <p>⚠️ <strong>How to tell Aggregation from Composition:</strong> If the "whole" creates the "parts" and provides no way to share references to them (no getters), it's composition.</p>
+        </div>
+      </div>
+
+      <div class="content-section" id="generalization">
+        <h2>Generalization (Inheritance)</h2>
+        <p><strong>Generalization</strong> shows an is-a relationship between a subclass and its superclass. The subclass inherits all attributes and methods and can add or override them.</p>
+        <div class="diagram-container">
+          <svg width="380" height="160" viewBox="0 0 380 160" font-family="Inter, Arial, sans-serif">
+            <!-- Superclass -->
+            <rect x="130" y="10" width="120" height="52" fill="white" stroke="#7D74FF" stroke-width="1.5"/>
+            <rect x="130" y="10" width="120" height="16" fill="#5B52D6"/>
+            <text x="190" y="23" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Animal</text>
+            <text x="190" y="41" text-anchor="middle" font-size="11" fill="#555">– name: String</text>
+            <text x="190" y="54" text-anchor="middle" font-size="11" fill="#555">+ speak(): void</text>
+            <!-- Subclass 1 -->
+            <rect x="30" y="108" width="110" height="42" fill="white" stroke="#31A73B" stroke-width="1.5"/>
+            <rect x="30" y="108" width="110" height="16" fill="#228B2A"/>
+            <text x="85" y="121" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Dog</text>
+            <text x="85" y="140" text-anchor="middle" font-size="11" fill="#555">+ fetch(): void</text>
+            <!-- Subclass 2 -->
+            <rect x="240" y="108" width="110" height="42" fill="white" stroke="#E67E22" stroke-width="1.5"/>
+            <rect x="240" y="108" width="110" height="16" fill="#C0640C"/>
+            <text x="295" y="121" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Cat</text>
+            <text x="295" y="140" text-anchor="middle" font-size="11" fill="#555">+ purr(): void</text>
+            <!-- Inheritance arrows -->
+            <line x1="85" y1="108" x2="165" y2="62" stroke="#555" stroke-width="1.5"/>
+            <polygon points="165,62 178,55 172,68" fill="none" stroke="#555" stroke-width="1.5"/>
+            <line x1="295" y1="108" x2="215" y2="62" stroke="#555" stroke-width="1.5"/>
+            <polygon points="215,62 202,55 208,68" fill="none" stroke="#555" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="info-box">
+          <p>💡 In Java/C++, generalization is implemented via <code>extends</code> (class inheritance). The open arrowhead points from child to parent (the "is-a" direction).</p>
+        </div>
+      </div>
+
+      <div class="content-section" id="interfaces">
+        <h2>Interfaces</h2>
+        <p>An <strong>interface</strong> describes a portion of the visible behavior (a contract) of a set of objects. Any class that implements an interface must provide all of its methods.</p>
+        <p>Key point: conceptually unrelated classes can share an interface. For example, both ATM machines and human employees can implement a <code>«Cashier»</code> interface — they can play the same role even though they are completely different kinds of things.</p>
+        <div class="diagram-container">
+          <svg width="420" height="140" viewBox="0 0 420 140" font-family="Inter, Arial, sans-serif">
+            <!-- Interface -->
+            <rect x="160" y="10" width="100" height="52" fill="white" stroke="#FA383E" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <rect x="160" y="10" width="100" height="16" fill="#FA383E"/>
+            <text x="210" y="23" text-anchor="middle" font-size="10" fill="white">«interface»</text>
+            <text x="210" y="37" text-anchor="middle" font-size="12" fill="#FA383E" font-weight="bold">Cashier</text>
+            <text x="210" y="54" text-anchor="middle" font-size="11" fill="#555">+ dispense()</text>
+            <!-- ATM -->
+            <rect x="20" y="90" width="110" height="40" fill="white" stroke="#1877F2" stroke-width="1.5"/>
+            <rect x="20" y="90" width="110" height="16" fill="#2d4a7a"/>
+            <text x="75" y="103" text-anchor="middle" font-size="12" fill="white" font-weight="bold">ATM</text>
+            <!-- Employee -->
+            <rect x="290" y="90" width="110" height="40" fill="white" stroke="#31A73B" stroke-width="1.5"/>
+            <rect x="290" y="90" width="110" height="16" fill="#228B2A"/>
+            <text x="345" y="103" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Employee</text>
+            <!-- Realization arrows (dashed with open triangle) -->
+            <line x1="75" y1="90" x2="186" y2="62" stroke="#555" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <polygon points="186,62 198,55 192,68" fill="none" stroke="#555" stroke-width="1.5"/>
+            <line x1="345" y1="90" x2="234" y2="62" stroke="#555" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <polygon points="234,62 222,55 228,68" fill="none" stroke="#555" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section" id="code">
+        <h2>Mapping Class Diagrams to Code</h2>
+        <table class="uml-table">
+          <thead>
+            <tr><th>UML Concept</th><th>Java Implementation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Class</td><td><code>class ClassName { ... }</code></td></tr>
+            <tr><td>Abstract class</td><td><code>abstract class ClassName { ... }</code></td></tr>
+            <tr><td>Interface</td><td><code>interface InterfaceName { ... }</code></td></tr>
+            <tr><td>Generalization</td><td><code>class Child extends Parent { ... }</code></td></tr>
+            <tr><td>Realization</td><td><code>class MyClass implements MyInterface { ... }</code></td></tr>
+            <tr><td>Aggregation</td><td>Field with constructor injection (shared)</td></tr>
+            <tr><td>Composition</td><td>Field created in constructor, no getter (owned)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#1877F2"/>
+            <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+          </svg>
+          <span class="logo-text">UML<span class="logo-accent">Guide</span></span>
+        </div>
+        <p>A student resource for Software Engineering &amp; UML modeling.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Topics</h4>
+        <a href="use-case.html">Use Case Diagrams</a>
+        <a href="class-diagram.html">Class Diagrams</a>
+        <a href="sequence.html">Sequence Diagrams</a>
+        <a href="state.html">State Diagrams</a>
+        <a href="activity.html">Activity Diagrams</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 UMLGuide · Based on Lethbridge &amp; Laganière, 2005 · For Educational Use</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

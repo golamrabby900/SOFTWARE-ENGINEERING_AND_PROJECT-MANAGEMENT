@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sequence Diagrams – UML Guide</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="#1877F2"/>
+          <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+        </svg>
+        <a href="../index.html" class="logo-text">UML<span class="logo-accent">Guide</span></a>
+      </div>
+      <nav class="topnav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="use-case.html" class="nav-link">Use Case</a>
+        <a href="class-diagram.html" class="nav-link">Class Diagrams</a>
+        <a href="sequence.html" class="nav-link active">Sequence</a>
+        <a href="state.html" class="nav-link">State Diagrams</a>
+        <a href="activity.html" class="nav-link">Activity</a>
+      </nav>
+    </div>
+    <div class="topbar-right"><span class="course-badge">Software Engineering</span></div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-breadcrumb"><a href="../index.html">Home</a> › Sequence Diagrams</p>
+      <h1 class="page-hero-title">Sequence Diagrams</h1>
+      <p class="page-hero-desc">Show how objects interact over time — the order of messages exchanged to realize a specific use case.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <aside class="sidebar">
+      <h4>On This Page</h4>
+      <nav class="sidebar-nav">
+        <a href="#intro">Introduction</a>
+        <a href="#notation">Basic Notation</a>
+        <a href="#interactions">Basic Interactions</a>
+        <a href="#combined">Combined Fragments</a>
+        <a href="#iteration">Iteration</a>
+        <a href="#tips">Design Tips</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="content-section" id="intro">
+        <h2>Introduction to Sequence Diagrams</h2>
+        <p>A <strong>sequence diagram</strong> shows the interactions between objects in a time-ordered sequence. It bridges the gap between use case descriptions and class diagrams by showing <em>how</em> classes collaborate at runtime.</p>
+        <div class="info-box">
+          <p>💡 A class diagram shows structure — <em>what</em> exists. A sequence diagram shows behavior — <em>how</em> objects interact to realize a use case.</p>
+        </div>
+        <p>Sequence diagrams are created after class diagrams to verify that the class structure supports the needed interactions.</p>
+      </div>
+
+      <div class="content-section" id="notation">
+        <h2>Basic Notation</h2>
+        <table class="uml-table">
+          <thead><tr><th>Element</th><th>Symbol</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lifeline</strong></td><td>Box + dashed vertical line</td><td>Represents an object participating in the interaction</td></tr>
+            <tr><td><strong>Activation bar</strong></td><td>Narrow rectangle on lifeline</td><td>Shows when a method is executing</td></tr>
+            <tr><td><strong>Synchronous message</strong></td><td>Solid arrow →</td><td>Caller waits for the response</td></tr>
+            <tr><td><strong>Return message</strong></td><td>Dashed arrow ↩</td><td>Return value from a method call</td></tr>
+            <tr><td><strong>Self-call</strong></td><td>Arrow looping back</td><td>Object calling one of its own methods</td></tr>
+            <tr><td><strong>Combined fragment</strong></td><td>Box with operator label</td><td>Conditional or repeated interactions</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-section" id="interactions">
+        <h2>Basic Interactions</h2>
+        <div class="diagram-container seq-diagram">
+          <svg width="500" height="300" viewBox="0 0 500 300" font-family="Inter, Arial, sans-serif">
+            <!-- Object boxes -->
+            <rect x="40" y="10" width="90" height="30" fill="#2d4a7a" rx="3"/>
+            <text x="85" y="30" text-anchor="middle" font-size="12" fill="white" font-weight="bold">:Client</text>
+            <rect x="200" y="10" width="90" height="30" fill="#2d4a7a" rx="3"/>
+            <text x="245" y="30" text-anchor="middle" font-size="12" fill="white" font-weight="bold">:Server</text>
+            <rect x="360" y="10" width="90" height="30" fill="#2d4a7a" rx="3"/>
+            <text x="405" y="30" text-anchor="middle" font-size="12" fill="white" font-weight="bold">:Database</text>
+
+            <!-- Lifelines -->
+            <line x1="85" y1="40" x2="85" y2="290" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <line x1="245" y1="40" x2="245" y2="290" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <line x1="405" y1="40" x2="405" y2="290" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+            <!-- Activation bars -->
+            <rect x="80" y="70" width="10" height="80" fill="#BBD4F8" stroke="#1877F2" stroke-width="1"/>
+            <rect x="240" y="90" width="10" height="130" fill="#BBD4F8" stroke="#1877F2" stroke-width="1"/>
+            <rect x="400" y="130" width="10" height="50" fill="#BBD4F8" stroke="#1877F2" stroke-width="1"/>
+
+            <!-- Message 1: request -->
+            <line x1="90" y1="80" x2="240" y2="80" stroke="#1877F2" stroke-width="1.5"/>
+            <polygon points="237,74 248,80 237,86" fill="#1877F2"/>
+            <text x="165" y="74" text-anchor="middle" font-size="11" fill="#1877F2">request(data)</text>
+
+            <!-- Message 2: query DB -->
+            <line x1="250" y1="130" x2="400" y2="130" stroke="#1877F2" stroke-width="1.5"/>
+            <polygon points="397,124 408,130 397,136" fill="#1877F2"/>
+            <text x="325" y="124" text-anchor="middle" font-size="11" fill="#1877F2">query(sql)</text>
+
+            <!-- Message 3: return rows -->
+            <line x1="400" y1="180" x2="250" y2="180" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <polygon points="253,174 242,180 253,186" fill="#888"/>
+            <text x="325" y="174" text-anchor="middle" font-size="11" fill="#888">rows</text>
+
+            <!-- Message 4: response -->
+            <line x1="240" y1="220" x2="90" y2="220" stroke="#888" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <polygon points="93,214 82,220 93,226" fill="#888"/>
+            <text x="165" y="214" text-anchor="middle" font-size="11" fill="#888">response(result)</text>
+          </svg>
+        </div>
+        <p>The <strong>activation bar</strong> (narrow rectangle on the lifeline) represents the period during which an object's method is executing. It starts when the method is called and ends when it returns.</p>
+      </div>
+
+      <div class="content-section" id="combined">
+        <h2>Combined Fragments</h2>
+        <p>Combined fragments allow you to show conditional and optional behavior in sequence diagrams:</p>
+
+        <table class="uml-table">
+          <thead><tr><th>Operator</th><th>Keyword</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>alt</code></td><td>Alternative</td><td>Exactly one of the alternatives is executed (like if-else). Separated by dashed line with guards in <code>[condition]</code></td></tr>
+            <tr><td><code>opt</code></td><td>Optional</td><td>Executes only if the guard condition is true (like if without else)</td></tr>
+            <tr><td><code>loop</code></td><td>Loop</td><td>Executes repeatedly while the guard is true</td></tr>
+            <tr><td><code>par</code></td><td>Parallel</td><td>Fragments execute concurrently</td></tr>
+            <tr><td><code>ref</code></td><td>Reference</td><td>Refers to another sequence diagram</td></tr>
+          </tbody>
+        </table>
+
+        <div class="diagram-container seq-diagram">
+          <svg width="460" height="200" viewBox="0 0 460 200" font-family="Inter, Arial, sans-serif">
+            <!-- alt frame -->
+            <rect x="20" y="10" width="420" height="180" fill="none" stroke="#E67E22" stroke-width="1.5" rx="4"/>
+            <rect x="20" y="10" width="40" height="20" fill="#E67E22" rx="4 0 0 0"/>
+            <text x="40" y="25" text-anchor="middle" font-size="12" fill="white" font-weight="bold">alt</text>
+
+            <!-- Guard 1 -->
+            <text x="80" y="38" font-size="11" fill="#E67E22">[password correct]</text>
+            <!-- Messages in alt 1 -->
+            <line x1="90" y1="80" x2="250" y2="80" stroke="#1877F2" stroke-width="1.5"/>
+            <polygon points="247,74 258,80 247,86" fill="#1877F2"/>
+            <text x="170" y="74" text-anchor="middle" font-size="11" fill="#333">grantAccess()</text>
+
+            <!-- Separator line -->
+            <line x1="20" y1="110" x2="440" y2="110" stroke="#E67E22" stroke-width="1" stroke-dasharray="6 3"/>
+            <!-- Guard 2 -->
+            <text x="80" y="128" font-size="11" fill="#E67E22">[password wrong]</text>
+            <!-- Messages in alt 2 -->
+            <line x1="90" y1="155" x2="250" y2="155" stroke="#FA383E" stroke-width="1.5"/>
+            <polygon points="247,149 258,155 247,161" fill="#FA383E"/>
+            <text x="170" y="149" text-anchor="middle" font-size="11" fill="#FA383E">showError()</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section" id="iteration">
+        <h2>Iterative Interactions</h2>
+        <p>Use the <code>loop</code> combined fragment to show repeated interactions:</p>
+        <div class="diagram-container">
+          <svg width="380" height="160" viewBox="0 0 380 160" font-family="Inter, Arial, sans-serif">
+            <rect x="20" y="10" width="340" height="140" fill="none" stroke="#31A73B" stroke-width="1.5" rx="4"/>
+            <rect x="20" y="10" width="44" height="20" fill="#31A73B" rx="4 0 0 0"/>
+            <text x="42" y="25" text-anchor="middle" font-size="12" fill="white" font-weight="bold">loop</text>
+            <text x="80" y="25" font-size="11" fill="#31A73B">[for each item in cart]</text>
+            <!-- Lifelines -->
+            <line x1="90" y1="40" x2="90" y2="145" stroke="#888" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <line x1="290" y1="40" x2="290" y2="145" stroke="#888" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <!-- Object labels -->
+            <text x="90" y="52" text-anchor="middle" font-size="11" fill="#333">:Cart</text>
+            <text x="290" y="52" text-anchor="middle" font-size="11" fill="#333">:Item</text>
+            <!-- Message -->
+            <line x1="90" y1="90" x2="285" y2="90" stroke="#31A73B" stroke-width="1.5"/>
+            <polygon points="282,84 293,90 282,96" fill="#31A73B"/>
+            <text x="190" y="84" text-anchor="middle" font-size="11" fill="#31A73B">computeTotal()</text>
+            <!-- Return -->
+            <line x1="285" y1="118" x2="90" y2="118" stroke="#888" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <polygon points="93,112 82,118 93,124" fill="#888"/>
+            <text x="190" y="112" text-anchor="middle" font-size="11" fill="#888">price</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-section" id="tips">
+        <h2>Design Tips</h2>
+        <ul>
+          <li><strong>Read left to right, top to bottom:</strong> Time flows downward along the lifelines.</li>
+          <li><strong>Keep it focused:</strong> Each sequence diagram should show one scenario of one use case.</li>
+          <li><strong>Use activation bars carefully:</strong> Only show them when method execution depth is important.</li>
+          <li><strong>Verify against class diagram:</strong> Every message in a sequence diagram must correspond to a method in the receiving class's class diagram.</li>
+          <li><strong>Use <code>alt</code> sparingly:</strong> If you have many branches, consider splitting into multiple diagrams.</li>
+        </ul>
+        <div class="warning-box">
+          <p>⚠️ Always cross-check: "Is this interaction correct with respect to the class diagram?" Every arrow must correspond to a valid method call.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#1877F2"/>
+            <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+          </svg>
+          <span class="logo-text">UML<span class="logo-accent">Guide</span></span>
+        </div>
+        <p>A student resource for Software Engineering &amp; UML modeling.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Topics</h4>
+        <a href="use-case.html">Use Case Diagrams</a>
+        <a href="class-diagram.html">Class Diagrams</a>
+        <a href="sequence.html">Sequence Diagrams</a>
+        <a href="state.html">State Diagrams</a>
+        <a href="activity.html">Activity Diagrams</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 UMLGuide · Based on Lethbridge &amp; Laganière, 2005 · For Educational Use</p>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
