@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Modeling – UML</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOP NAVBAR (Facebook-style) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="#1877F2"/>
+          <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+        </svg>
+        <span class="logo-text">UML<span class="logo-accent">Guide</span></span>
+      </div>
+      <nav class="topnav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="pages/use-case.html" class="nav-link">Use Case</a>
+        <a href="pages/class-diagram.html" class="nav-link">Class Diagrams</a>
+        <a href="pages/sequence.html" class="nav-link">Sequence</a>
+        <a href="pages/state.html" class="nav-link">State Diagrams</a>
+        <a href="pages/activity.html" class="nav-link">Activity</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span class="course-badge">Software Engineering</span>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-label">Course Material</p>
+        <h1 class="hero-title">Software Modeling<br/><span class="hero-accent">– UML –</span></h1>
+        <p class="hero-desc">
+          A comprehensive guide to Unified Modeling Language (UML) diagrams for software engineering.
+          Learn how to model systems visually using Use Case, Class, Sequence, State, and Activity diagrams.
+        </p>
+        <p class="hero-source">Based on: Lethbridge &amp; Laganière, <em>Object-Oriented Software Engineering</em>, 2005</p>
+        <div class="hero-actions">
+          <a href="pages/use-case.html" class="btn btn-primary">Start Learning</a>
+          <a href="#topics" class="btn btn-secondary">View All Topics</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="uml-art">
+          <div class="uml-box class-box">
+            <div class="uml-box-header">ClassName</div>
+            <div class="uml-box-body">
+              <div class="attr">– attribute: Type</div>
+              <div class="attr">– id: int</div>
+            </div>
+            <div class="uml-box-footer">
+              <div class="method">+ method(): void</div>
+            </div>
+          </div>
+          <div class="uml-arrow arrow-assoc">
+            <svg width="80" height="40" viewBox="0 0 80 40">
+              <line x1="0" y1="20" x2="70" y2="20" stroke="#1877F2" stroke-width="2"/>
+              <polygon points="70,14 80,20 70,26" fill="#1877F2"/>
+            </svg>
+          </div>
+          <div class="uml-box class-box">
+            <div class="uml-box-header">OtherClass</div>
+            <div class="uml-box-body">
+              <div class="attr">– name: String</div>
+            </div>
+            <div class="uml-box-footer">
+              <div class="method">+ getInfo(): String</div>
+            </div>
+          </div>
+        </div>
+        <div class="uml-art-label">UML Class Diagram</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS GRID -->
+  <section class="topics-section" id="topics">
+    <div class="container">
+      <h2 class="section-title">UML Diagram Topics</h2>
+      <p class="section-subtitle">Explore each diagram type with definitions, notation, and examples</p>
+
+      <div class="topics-grid">
+
+        <a href="pages/use-case.html" class="topic-card">
+          <div class="card-icon card-icon-blue">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <ellipse cx="14" cy="14" rx="12" ry="8" stroke="white" stroke-width="2"/>
+              <circle cx="14" cy="14" r="3" fill="white"/>
+              <line x1="14" y1="6" x2="14" y2="2" stroke="white" stroke-width="2"/>
+              <line x1="14" y1="22" x2="14" y2="26" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Use Case Diagrams</h3>
+          <p class="card-desc">
+            Model system functionality from a user's perspective. Learn actors, use cases,
+            include/extend relationships, and advanced specializations.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Actors</span>
+            <span class="tag">Include</span>
+            <span class="tag">Extend</span>
+            <span class="tag">Generalization</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+        <a href="pages/class-diagram.html" class="topic-card">
+          <div class="card-icon card-icon-green">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <rect x="3" y="3" width="22" height="22" rx="2" stroke="white" stroke-width="2"/>
+              <line x1="3" y1="10" x2="25" y2="10" stroke="white" stroke-width="2"/>
+              <line x1="3" y1="17" x2="25" y2="17" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Class Diagrams</h3>
+          <p class="card-desc">
+            Represent the static structure of a system. Covers classes, attributes, methods,
+            associations, aggregations, compositions, and inheritance.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Classes</span>
+            <span class="tag">Associations</span>
+            <span class="tag">Inheritance</span>
+            <span class="tag">Interfaces</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+        <a href="pages/sequence.html" class="topic-card">
+          <div class="card-icon card-icon-purple">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <line x1="6" y1="4" x2="6" y2="24" stroke="white" stroke-width="2" stroke-dasharray="4 2"/>
+              <line x1="22" y1="4" x2="22" y2="24" stroke="white" stroke-width="2" stroke-dasharray="4 2"/>
+              <line x1="6" y1="10" x2="22" y2="10" stroke="white" stroke-width="2"/>
+              <polygon points="20,7 22,10 20,13" fill="white"/>
+              <line x1="22" y1="18" x2="6" y2="18" stroke="white" stroke-width="2" stroke-dasharray="4 2"/>
+              <polygon points="8,15 6,18 8,21" fill="white"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Sequence Diagrams</h3>
+          <p class="card-desc">
+            Show object interactions in time-ordered sequences. Understand lifelines,
+            activation bars, messages, and control structures like alt and loop.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Lifelines</span>
+            <span class="tag">Messages</span>
+            <span class="tag">Alt / Loop</span>
+            <span class="tag">Activation</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+        <a href="pages/state.html" class="topic-card">
+          <div class="card-icon card-icon-orange">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <circle cx="8" cy="14" r="4" stroke="white" stroke-width="2"/>
+              <circle cx="20" cy="14" r="4" stroke="white" stroke-width="2"/>
+              <line x1="12" y1="14" x2="16" y2="14" stroke="white" stroke-width="2"/>
+              <circle cx="8" cy="6" r="3" fill="white"/>
+              <line x1="8" y1="9" x2="8" y2="10" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">State Diagrams</h3>
+          <p class="card-desc">
+            Model the lifecycle of an object or system. Learn states, transitions,
+            triggers, guards, actions, entry/exit behaviors, and timeouts.
+          </p>
+          <div class="card-tags">
+            <span class="tag">States</span>
+            <span class="tag">Transitions</span>
+            <span class="tag">Guards</span>
+            <span class="tag">Actions</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+        <a href="pages/activity.html" class="topic-card">
+          <div class="card-icon card-icon-teal">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <rect x="9" y="3" width="10" height="6" rx="2" stroke="white" stroke-width="2"/>
+              <rect x="9" y="11" width="10" height="6" rx="2" stroke="white" stroke-width="2"/>
+              <rect x="9" y="19" width="10" height="6" rx="2" stroke="white" stroke-width="2"/>
+              <line x1="14" y1="9" x2="14" y2="11" stroke="white" stroke-width="2"/>
+              <line x1="14" y1="17" x2="14" y2="19" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Activity Diagrams</h3>
+          <p class="card-desc">
+            Model workflows and algorithms. Understand forks, joins, rendezvous,
+            and swimlanes for concurrent and multi-class activities.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Forks/Joins</span>
+            <span class="tag">Swimlanes</span>
+            <span class="tag">Concurrency</span>
+            <span class="tag">Workflows</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+        <a href="pages/package.html" class="topic-card">
+          <div class="card-icon card-icon-red">
+            <svg width="28" height="28" fill="none" viewBox="0 0 28 28">
+              <rect x="3" y="7" width="22" height="17" rx="2" stroke="white" stroke-width="2"/>
+              <path d="M3 11 L10 11 L10 7" stroke="white" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Package Diagrams</h3>
+          <p class="card-desc">
+            Organize model elements into logical groups. Understand package dependencies
+            and how changing one package can affect others.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Packages</span>
+            <span class="tag">Dependencies</span>
+            <span class="tag">Namespaces</span>
+          </div>
+          <span class="card-link">Learn More →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REFERENCE SECTION -->
+  <section class="quick-ref-section">
+    <div class="container">
+      <h2 class="section-title">UML Notation Quick Reference</h2>
+      <p class="section-subtitle">Common symbols and their meanings at a glance</p>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="50" viewBox="0 0 90 50">
+              <ellipse cx="45" cy="25" rx="40" ry="18" fill="none" stroke="#1877F2" stroke-width="2"/>
+              <text x="45" y="30" text-anchor="middle" font-size="12" fill="#1877F2">Use Case</text>
+            </svg>
+          </div>
+          <span class="ref-label">Use Case (Oval)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="60" viewBox="0 0 90 60">
+              <line x1="45" y1="12" x2="45" y2="22" stroke="#333" stroke-width="2"/>
+              <circle cx="45" cy="8" r="6" fill="none" stroke="#333" stroke-width="2"/>
+              <line x1="30" y1="30" x2="60" y2="30" stroke="#333" stroke-width="2"/>
+              <line x1="45" y1="30" x2="30" y2="45" stroke="#333" stroke-width="2"/>
+              <line x1="45" y1="30" x2="60" y2="45" stroke="#333" stroke-width="2"/>
+              <text x="45" y="58" text-anchor="middle" font-size="10" fill="#333">Actor</text>
+            </svg>
+          </div>
+          <span class="ref-label">Actor (Stick Figure)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="60" viewBox="0 0 90 60">
+              <rect x="5" y="5" width="80" height="50" rx="2" fill="none" stroke="#333" stroke-width="2"/>
+              <line x1="5" y1="18" x2="85" y2="18" stroke="#333" stroke-width="2"/>
+              <line x1="5" y1="35" x2="85" y2="35" stroke="#333" stroke-width="2"/>
+              <text x="45" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">Class</text>
+              <text x="45" y="29" text-anchor="middle" font-size="9" fill="#666">attributes</text>
+              <text x="45" y="49" text-anchor="middle" font-size="9" fill="#666">methods()</text>
+            </svg>
+          </div>
+          <span class="ref-label">Class (3-part Box)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="40" viewBox="0 0 90 40">
+              <line x1="5" y1="20" x2="80" y2="20" stroke="#333" stroke-width="2"/>
+              <polygon points="78,14 88,20 78,26" fill="#333"/>
+              <text x="20" y="15" font-size="10" fill="#666">1</text>
+              <text x="66" y="15" font-size="10" fill="#666">*</text>
+            </svg>
+          </div>
+          <span class="ref-label">Association with Multiplicity</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="40" viewBox="0 0 90 40">
+              <line x1="30" y1="20" x2="80" y2="20" stroke="#333" stroke-width="2"/>
+              <polygon points="5,20 18,13 30,20 18,27" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="ref-label">Aggregation (Open Diamond)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="40" viewBox="0 0 90 40">
+              <line x1="30" y1="20" x2="80" y2="20" stroke="#333" stroke-width="2"/>
+              <polygon points="5,20 18,13 30,20 18,27" fill="#333" stroke="#333" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="ref-label">Composition (Filled Diamond)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="40" viewBox="0 0 90 40">
+              <line x1="5" y1="20" x2="72" y2="20" stroke="#333" stroke-width="2"/>
+              <polygon points="72,13 88,20 72,27" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="ref-label">Generalization (Open Arrow)</span>
+        </div>
+        <div class="ref-card">
+          <div class="ref-symbol">
+            <svg width="90" height="40" viewBox="0 0 90 40">
+              <line x1="5" y1="20" x2="72" y2="20" stroke="#333" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="72,13 88,20 72,27" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="ref-label">Dependency (Dashed Arrow)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#1877F2"/>
+            <text x="7" y="26" font-size="20" font-family="Arial" font-weight="bold" fill="white">U</text>
+          </svg>
+          <span class="logo-text">UML<span class="logo-accent">Guide</span></span>
+        </div>
+        <p>A student resource for Software Engineering &amp; UML modeling.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Topics</h4>
+        <a href="pages/use-case.html">Use Case Diagrams</a>
+        <a href="pages/class-diagram.html">Class Diagrams</a>
+        <a href="pages/sequence.html">Sequence Diagrams</a>
+        <a href="pages/state.html">State Diagrams</a>
+        <a href="pages/activity.html">Activity Diagrams</a>
+        <a href="pages/package.html">Package Diagrams</a>
+      </div>
+      <div class="footer-links">
+        <h4>Reference</h4>
+        <a href="index.html#topics">All Topics</a>
+        <a href="index.html">Quick Reference</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 UMLGuide · Based on Lethbridge &amp; Laganière, 2005 · For Educational Use</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
